@@ -16,20 +16,20 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261130b" />
   </head>
   <body>
     <div class="page-loader" aria-hidden="true">
       <div class="loader-top">
-        <span>AIGC VISUAL SYSTEM</span>
-        <span>SHANGHAI / 2026</span>
+        <span>IMGUIYU SPACE</span>
+        <span>PORTFOLIO / 2026</span>
       </div>
       <div class="loader-center">
-        <span class="loader-word">CREATING</span>
+        <span class="loader-word">OPENING</span>
         <span class="loader-count">00</span>
       </div>
       <div class="loader-bottom">
-        <span>GENERATIVE IMAGE / ART DIRECTION / MOTION</span>
+        <span>AIGC VISUAL DESIGNER / SHANGHAI</span>
         <span class="loader-progress"><i></i></span>
       </div>
     </div>
@@ -41,21 +41,17 @@
 
     <header class="site-header">
       <a class="brand" href="#top" aria-label="返回首页">
-        <span class="brand-mark">IM/</span>
-        <span class="brand-copy">AIGC VISUAL<br />DESIGNER</span>
+        <span class="brand-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy">IMGUIYU</span>
       </a>
 
       <p class="availability">
-        <span>✳ ARTIFICIAL</span>
-        <span>✳ CREATIVE</span>
-        <span>✳ ALIVE</span>
+        <span>PORTFOLIO / 2026</span>
+        <span>IMGUIYU.ART</span>
+        <span>VISUAL EXPERIMENT STATION</span>
       </p>
 
       <div class="header-actions">
-        <a class="header-contact" href="#contact">
-          <span>联系我</span>
-          <i aria-hidden="true">↗</i>
-        </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
           <span class="menu-toggle-label">MENU</span>
           <span class="menu-toggle-icon" aria-hidden="true"></span>
@@ -71,7 +67,7 @@
       <nav class="menu-nav" aria-label="主菜单">
         <a href="#top"><span>01</span>HOME</a>
         <a href="#about"><span>02</span>ABOUT</a>
-        <a href="#works"><span>03</span>SELECTED WORKS</a>
+        <a href="#signal"><span>03</span>SELECTED WORKS</a>
         <a href="#contact"><span>04</span>CONTACT</a>
       </nav>
       <div class="menu-panel-bottom">
@@ -87,15 +83,6 @@
     <main>
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-grid" aria-hidden="true"></div>
-
-        <div class="hero-topline">
-          <div class="hero-stripes" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </div>
-          <span>PORTFOLIO / 2026</span>
-          <span>IMGUIYU.ART</span>
-          <span>VISUAL EXPERIMENT STATION</span>
-        </div>
 
         <div class="hero-main">
           <div class="hero-copy">
@@ -119,35 +106,42 @@
             </div>
 
             <div class="hero-mini-columns">
-              <p><span>CREATE 创造</span>DESIGN 设计<br />MYSELF 自我</p>
-              <p><span>VISUAL 视觉</span>INTERFACE 界面<br />BRAND 品牌</p>
-              <p><span>EXPLORE 探索</span>DETAILS 细节<br />STORY 故事</p>
+              <p><span>CREATE.SITE</span>创作 / 设计</p>
+              <p><span>VOL.02</span>视觉 / 交互</p>
+              <p><span>2026</span>探索 / 记录</p>
+              <p><span>EDITION</span>品牌 / 故事</p>
+              <p><span>SITE</span>上海 / 个人作品集</p>
             </div>
           </div>
 
           <div class="hero-visual" aria-hidden="true" data-cursor="MOVE">
-            <div class="hero-disc">
-              <span class="hero-disc-core"></span>
-              <svg class="hero-disc-type" viewBox="0 0 520 520">
-                <defs>
-                  <path
-                    id="hero-circle-path"
-                    d="M260,260 m-206,0 a206,206 0 1,1 412,0 a206,206 0 1,1 -412,0"
-                  />
-                </defs>
-                <text>
-                  <textPath href="#hero-circle-path" startOffset="2%">
-                    CREATIVE EXPERIENCE DESIGN · AIGC · VISUAL FUTURES · CREATIVE EXPERIENCE DESIGN · AIGC ·
-                  </textPath>
-                </text>
-              </svg>
-            </div>
+            <svg
+              class="hero-orbits"
+              viewBox="0 0 1100 760"
+              preserveAspectRatio="none"
+              focusable="false"
+            >
+              <g class="hero-orbit-lines">
+                <ellipse cx="570" cy="372" rx="475" ry="158" transform="rotate(-31 570 372)" />
+                <ellipse cx="570" cy="372" rx="430" ry="204" transform="rotate(-17 570 372)" />
+                <ellipse cx="570" cy="372" rx="350" ry="260" transform="rotate(-42 570 372)" />
+                <ellipse cx="570" cy="372" rx="535" ry="110" transform="rotate(-8 570 372)" />
+                <path d="M176 543C312 684 655 691 906 488C1038 380 1002 191 841 126" />
+                <path d="M312 674C526 720 812 617 914 448C992 319 954 165 862 97" />
+              </g>
+            </svg>
             <div class="hero-canvas-wrap">
               <canvas id="hero-canvas"></canvas>
             </div>
-            <span class="hero-star"></span>
+            <span class="hero-script">imguiyu</span>
+            <span class="hero-star hero-star-a"></span>
+            <span class="hero-star hero-star-b"></span>
             <span class="hero-art-code">OBJ / 01<br />CHROME STUDY</span>
           </div>
+
+          <p class="hero-side-note" aria-hidden="true">
+            CREATIVE<br />EXPLORE<br />EXPERIENCE<br />AND<br />MORE
+          </p>
         </div>
 
         <div class="hero-bottom">
@@ -160,12 +154,12 @@
               <i></i><i></i><i></i>
             </div>
             <p>
-              使用点、线、面将你的想法以完美的方式展现出来。
+              使用图像、视觉、策略和创意构建与世界的对话界面。
             </p>
           </article>
           <p class="hero-intro">
-            欢迎进入到我的个人网站。<br />
-            你可以在这里看到我将我的想法以具象形式的展现。
+            欢迎浏览我的作品集<br />
+            以视觉语言，把创意具象表达
           </p>
           <a class="scroll-cue" href="#index" aria-label="向下浏览目录" data-magnetic>
             <span>SCROLL TO EXPLORE</span>
@@ -178,6 +172,38 @@
       <section class="index-desk" id="index" aria-labelledby="index-title">
         <div class="index-desk-grid" aria-hidden="true"></div>
         <div class="index-desk-glow" aria-hidden="true"></div>
+        <div class="index-backdrop" aria-hidden="true">
+          <svg
+            class="index-backdrop-orbits"
+            viewBox="0 0 1600 1000"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <ellipse cx="905" cy="484" rx="745" ry="252" transform="rotate(-14 905 484)" />
+            <ellipse cx="905" cy="484" rx="632" ry="342" transform="rotate(17 905 484)" />
+            <path d="M223 105C582 -35 1293 74 1514 375C1605 502 1515 749 1200 861" />
+            <path d="M51 404C337 175 745 169 1078 270C1383 363 1550 579 1441 781" />
+          </svg>
+          <span class="index-backdrop-script">Portfolio</span>
+          <span class="index-backdrop-year">20<br />26</span>
+          <span class="index-backdrop-star index-backdrop-star-a"></span>
+          <span class="index-backdrop-star index-backdrop-star-b"></span>
+          <p class="index-backdrop-note index-backdrop-note-left">
+            VISUAL<br />DESIGN<br />PORTFOLIO
+          </p>
+          <p class="index-backdrop-note index-backdrop-note-right">
+            IDEAS<br />INTO<br />VISUAL<br />REALITY
+          </p>
+          <p class="index-backdrop-place">SHANGHAI<br />/ CHINA</p>
+          <div class="index-backdrop-meta">
+            <p><span>CREATE.SITE</span>创作 / 设计</p>
+            <p><span>VOL.02</span>视觉 / 交互</p>
+            <p><span>2026</span>探索 / 记录</p>
+            <p><span>EDITION</span>品牌 / 故事</p>
+            <p><span>SITE</span>上海 / 个人作品集</p>
+          </div>
+          <p class="index-backdrop-micro">TURN IDEAS<br />INTO VISUAL REALITY</p>
+        </div>
 
         <div class="index-desk-top">
           <span><i></i> TABLE OF CONTENTS / 目录</span>
@@ -190,12 +216,10 @@
           <div class="index-papers" id="index-papers" aria-hidden="true">
             <a
               class="index-paper"
-              href="#work/bloom"
+              href="#signal-grid"
               draggable="false"
-              data-project-open
               data-cursor="VIEW"
-              data-art="bloom"
-              aria-label="查看 UI 设计"
+              aria-label="浏览 UI 设计分类"
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
@@ -208,12 +232,10 @@
 
             <a
               class="index-paper"
-              href="#work/memory"
+              href="#signal-grid"
               draggable="false"
-              data-project-open
               data-cursor="VIEW"
-              data-art="memory"
-              aria-label="查看平面设计"
+              aria-label="浏览平面设计分类"
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
@@ -226,12 +248,10 @@
 
             <a
               class="index-paper"
-              href="#work/relic"
+              href="#signal-grid"
               draggable="false"
-              data-project-open
               data-cursor="VIEW"
-              data-art="relic"
-              aria-label="查看电商设计"
+              aria-label="浏览电商设计分类"
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
@@ -244,12 +264,10 @@
 
             <a
               class="index-paper"
-              href="#work/nature"
+              href="#signal-grid"
               draggable="false"
-              data-project-open
               data-cursor="VIEW"
-              data-art="nature"
-              aria-label="查看其他设计"
+              aria-label="浏览其他设计分类"
             >
               <span class="index-paper-sheet index-paper-sheet-img">
                 <img
@@ -316,7 +334,7 @@
         <div class="featured-footer">
           <span>14 PROJECTS / 01 ARCHIVE</span>
           <span>HOVER · SELECT · EXPLORE</span>
-          <a href="#works">VIEW ALL WORK <i>↓</i></a>
+          <a href="#signal">VIEW ALL WORK <i>↓</i></a>
         </div>
       </section>
 
@@ -381,140 +399,6 @@
         </div>
       </section>
 
-      <section class="works section-shell" id="works" aria-labelledby="works-title">
-        <div class="section-index reveal">
-          <span>[ 02 ]</span>
-          <span>SELECTED WORK / 2024—2026</span>
-        </div>
-
-        <div class="works-heading">
-          <h2 id="works-title" class="reveal">SELECTED<br /><span>WORKS</span></h2>
-          <p class="reveal">
-            四个关于人工与自然、记忆与物质的视觉实验。<br />
-            每一帧都从一个明确的概念开始。
-          </p>
-        </div>
-
-        <div class="project-grid">
-          <article
-            class="project project-wide project-light reveal"
-            data-cursor="OPEN"
-            data-project="SYNTHETIC BLOOM"
-            data-art="bloom"
-            data-year="2026"
-            data-discipline="AI CAMPAIGN"
-            data-description="以人工培育的发光花体为核心，建立一套介于自然物与合成材料之间的品牌视觉世界。"
-          >
-            <a class="project-link" href="#work/bloom" draggable="false" aria-label="查看项目 Synthetic Bloom" data-project-open>
-              <div class="project-media">
-                <canvas class="project-canvas" data-art="bloom" aria-hidden="true"></canvas>
-                <div class="project-media-top">
-                  <span>AI CAMPAIGN / 2026</span>
-                  <span>01 / 04</span>
-                </div>
-                <span class="project-open">VIEW<br />CASE ↗</span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <span class="project-no">01</span>
-                  <h3>SYNTHETIC BLOOM</h3>
-                </div>
-                <p>ART DIRECTION · GENERATIVE IMAGE · RETOUCH</p>
-              </div>
-            </a>
-          </article>
-
-          <article
-            class="project project-tall project-dark reveal"
-            data-cursor="OPEN"
-            data-project="MEMORY FLUID"
-            data-art="memory"
-            data-year="2025"
-            data-discipline="AI FILM"
-            data-description="将记忆转译为持续变形的流体结构，用缓慢运动与失焦画面制造一种近在眼前却无法抓住的情绪。"
-          >
-            <a class="project-link" href="#work/memory" draggable="false" aria-label="查看项目 Memory Fluid" data-project-open>
-              <div class="project-media">
-                <canvas class="project-canvas" data-art="memory" aria-hidden="true"></canvas>
-                <div class="project-media-top">
-                  <span>AI FILM / 2025</span>
-                  <span>02 / 04</span>
-                </div>
-                <span class="project-open">VIEW<br />CASE ↗</span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <span class="project-no">02</span>
-                  <h3>MEMORY FLUID</h3>
-                </div>
-                <p>CONCEPT · MOTION · SOUND</p>
-              </div>
-            </a>
-          </article>
-
-          <article
-            class="project project-square project-cool reveal"
-            data-cursor="OPEN"
-            data-project="NEW RELIC"
-            data-art="relic"
-            data-year="2025"
-            data-discipline="PRODUCT VISION"
-            data-description="把未来器物设计成某种考古遗存，以半透明层片、金属微光和冷静构图探索数字物质性的美学。"
-          >
-            <a class="project-link" href="#work/relic" draggable="false" aria-label="查看项目 New Relic" data-project-open>
-              <div class="project-media">
-                <canvas class="project-canvas" data-art="relic" aria-hidden="true"></canvas>
-                <div class="project-media-top">
-                  <span>PRODUCT VISION / 2025</span>
-                  <span>03 / 04</span>
-                </div>
-                <span class="project-open">VIEW<br />CASE ↗</span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <span class="project-no">03</span>
-                  <h3>NEW RELIC</h3>
-                </div>
-                <p>VISUAL SYSTEM · CGI · TYPE</p>
-              </div>
-            </a>
-          </article>
-
-          <article
-            class="project project-wide project-red reveal"
-            data-cursor="OPEN"
-            data-project="AFTER NATURE"
-            data-art="nature"
-            data-year="2024"
-            data-discipline="SPECULATIVE SERIES"
-            data-description="一个发生在自然之后的生态想象：有机体、光与热在未知环境中重新组合，形成新的物种秩序。"
-          >
-            <a class="project-link" href="#work/nature" draggable="false" aria-label="查看项目 After Nature" data-project-open>
-              <div class="project-media">
-                <canvas class="project-canvas" data-art="nature" aria-hidden="true"></canvas>
-                <div class="project-media-top">
-                  <span>SPECULATIVE SERIES / 2024</span>
-                  <span>04 / 04</span>
-                </div>
-                <span class="project-open">VIEW<br />CASE ↗</span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <span class="project-no">04</span>
-                  <h3>AFTER NATURE</h3>
-                </div>
-                <p>WORLD BUILDING · IMAGE · EXPERIENCE</p>
-              </div>
-            </a>
-          </article>
-        </div>
-
-        <a class="all-projects-link reveal" href="#contact">
-          <span>MORE EXPERIMENTS ON REQUEST</span>
-          <span>↗</span>
-        </a>
-      </section>
-
       <section class="statement" aria-label="设计理念">
         <p class="statement-kicker reveal">THE CORE BELIEF</p>
         <blockquote class="reveal">
@@ -527,17 +411,11 @@
       </section>
 
       <section class="signal" id="signal" aria-labelledby="signal-title">
-        <div class="signal-feature-wrap reveal">
-          <div class="signal-feature">
-            <span class="signal-feature-inner">
-              <i class="signal-dot" aria-hidden="true"></i>
-              <span>PLACEHOLDER 001</span>
-            </span>
-          </div>
-          <h2 class="signal-sub reveal" id="signal-title">一些有趣的创意化内容探索</h2>
+        <div class="signal-heading reveal">
+          <h2 id="signal-title">了解我最近的项目和设计</h2>
         </div>
 
-        <div class="signal-grid">
+        <div class="signal-grid" id="signal-grid">
           <article class="signal-card reveal" style="--accent: #9cff3f; --media: #5fd3b4">
             <a class="signal-card-hit" href="creative-visuals.html" aria-label="进入创意视觉作品页"></a>
             <span class="signal-tag"><i>▣</i> Creative Visuals</span>
@@ -557,25 +435,34 @@
           </article>
 
           <article class="signal-card reveal" style="--accent: #e8b04b; --media: #d9a441">
-            <a class="signal-card-hit" href="form-design.html" aria-label="进入构成设计作品页"></a>
+            <a class="signal-card-hit" href="form-design.html" aria-label="进入网页设计作品页"></a>
             <span class="signal-tag"><i>▦</i> Form Design</span>
             <h3>网页设计</h3>
             <p>以点线面为基底，构建克制而富有层次的视觉体验</p>
-            <div class="signal-media"><span>PLACEHOLDER 279</span></div>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/网页项目/web/画板 20.webp"
+                alt="乐柠视觉商业摄影网站设计，雪山背景中的 MacBook 网页展示"
+                width="2400"
+                height="1332"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <a class="signal-more" href="form-design.html">查看作品 <i>→</i></a>
           </article>
 
           <article class="signal-card reveal" style="--accent: #8fb7ff; --media: #a5b4fc">
-            <a class="signal-card-hit" href="ip-scenario.html" aria-label="进入 IP 及场景作品页"></a>
-            <span class="signal-tag"><i>▤</i> IP scenario</span>
-            <h3>IP及场景</h3>
-            <p>一些 IP 服化道的设计和场景的探究与融合</p>
+            <a class="signal-card-hit" href="ip-scenario.html" aria-label="进入画册设计作品页"></a>
+            <span class="signal-tag"><i>▤</i> Brand Brochure</span>
+            <h3>画册设计</h3>
+            <p>以编辑设计梳理企业实力，让信息层级与品牌叙事同步建立</p>
             <div class="signal-media signal-media-photo">
               <img
-                src="assets/kabuli-character-ip.webp"
-                alt="Kabuli 角色 IP 设计与场景"
+                src="assets/brochure-design-preview.webp"
+                alt="画册设计成品展示"
                 width="1600"
-                height="780"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -584,9 +471,9 @@
           </article>
 
           <article class="signal-card reveal" style="--accent: #7ed957; --media: #d6c24a">
-            <a class="signal-card-hit" href="work-projects.html" aria-label="进入工作项目作品页"></a>
+            <a class="signal-card-hit" href="work-projects.html" aria-label="进入品牌设计及IP设计作品页"></a>
             <span class="signal-tag"><i>▥</i> Waterfall Collection</span>
-            <h3>品牌设计</h3>
+            <h3>品牌设计及IP设计</h3>
             <p>融合品牌的调性和风格，讲好品牌的故事</p>
             <div class="signal-media signal-media-photo">
               <img
@@ -606,16 +493,34 @@
             <span class="signal-tag"><i>◈</i> Dynamic vision</span>
             <h3>包装设计</h3>
             <p>商品载体下的视觉表达与商业转化的研究</p>
-            <div class="signal-media"><span>PLACEHOLDER 271</span></div>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/packaging-design-preview.webp"
+                alt="白巧果干系列包装设计展示"
+                width="1600"
+                height="1175"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <a class="signal-more" href="dynamic-vision.html">查看作品 <i>→</i></a>
           </article>
 
           <article class="signal-card reveal" style="--accent: #b79cff; --media: #c4a7ff">
-            <a class="signal-card-hit" href="beyond-design.html" aria-label="进入设计之外作品页"></a>
-            <span class="signal-tag"><i>◆</i> Beyond Design</span>
-            <h3>其他的一些设计</h3>
-            <p>在工作之余的一些其他设计和能力拓展</p>
-            <div class="signal-media"><span>PLACEHOLDER 017</span></div>
+            <a class="signal-card-hit" href="beyond-design.html" aria-label="进入电商设计作品页"></a>
+            <span class="signal-tag"><i>◆</i> E-Commerce Campaign</span>
+            <h3>电商设计</h3>
+            <p>从卖点梳理到详情页视觉，构建连续的商品浏览体验</p>
+            <div class="signal-media signal-media-photo">
+              <img
+                src="assets/ecommerce-design-preview.webp"
+                alt="香氛洗衣详情页设计展示"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <a class="signal-more" href="beyond-design.html">查看作品 <i>→</i></a>
           </article>
         </div>
@@ -698,13 +603,21 @@
           </div>
 
           <div class="contact-col">
-            <span class="contact-label">PLATFORMS / 作品平台</span>
-            <ul class="contact-platforms">
-              <li><a href="#"><b>Behance</b><span>@IMGUIYU</span></a></li>
-              <li><a href="#"><b>小红书</b><span>@IMGUIYU</span></a></li>
-              <li><a href="#"><b>Instagram</b><span>@IMGUIYU</span></a></li>
-            </ul>
-            <p class="contact-note">作品与日常更新</p>
+            <span class="contact-label">个人信息 / PROFILE</span>
+            <dl class="contact-profile">
+              <div>
+                <dt>身份</dt>
+                <dd>平面设计师</dd>
+              </div>
+              <div>
+                <dt>方向</dt>
+                <dd>品牌 / 平面</dd>
+              </div>
+              <div>
+                <dt>状态</dt>
+                <dd>求职中</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
@@ -839,7 +752,7 @@
           </div>
         </section>
 
-        <a class="case-next" href="#works" data-case-next>
+        <a class="case-next" href="#signal" data-case-next>
           <div class="case-next-media">
             <canvas id="case-next-canvas" aria-hidden="true"></canvas>
           </div>
@@ -858,6 +771,6 @@
       </div>
     </section>
 
-    <script src="script.js?v=20261120c"></script>
+    <script src="script.js?v=20261129j"></script>
   </body>
 </html>

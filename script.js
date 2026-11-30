@@ -401,11 +401,20 @@ function initHeroCanvas() {
   const canvas = document.querySelector("#hero-canvas");
   if (!canvas) return;
 
+  const ctx = canvas.getContext("2d");
+  const dust = Array.from({ length: 90 }, (_, index) => ({
+    x: seededNoise(index, 2.1, 12),
+    y: seededNoise(index, 7.4, 18),
+    size: 0.3 + seededNoise(index, 3.8, 24) * 1.7,
+    depth: 0.25 + seededNoise(index, 5.6, 31) * 0.75,
+  }));
+
   let pointerX = 0;
   let pointerY = 0;
   let targetX = 0;
   let targetY = 0;
   let frame = 0;
+  let lastPaint = -Infinity;
 
   canvas.addEventListener("pointermove", (event) => {
     const rect = canvas.getBoundingClientRect();
@@ -413,103 +422,115 @@ function initHeroCanvas() {
     targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
   });
 
-  function resize() {
-    fitCanvas(canvas);
-  }
-
   function render(time = 0) {
     const { width, height } = fitCanvas(canvas);
-    const ctx = canvas.getContext("2d");
     pointerX += (targetX - pointerX) * 0.035;
     pointerY += (targetY - pointerY) * 0.035;
 
-    const background = ctx.createRadialGradient(
-      width * (0.42 + pointerX * 0.04),
-      height * (0.35 + pointerY * 0.04),
-      width * 0.02,
-      width * 0.5,
-      height * 0.5,
-      width * 0.7,
-    );
-    background.addColorStop(0, "#f2eee5");
-    background.addColorStop(0.3, "#b9b4a9");
-    background.addColorStop(0.66, "#5d5b56");
-    background.addColorStop(1, "#0b0b0b");
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
+    const centerX = width * (0.54 + pointerX * 0.012);
+    const centerY = height * (0.47 + pointerY * 0.012);
+    const radius = Math.min(width * 0.31, height * 0.39);
+    const drift = Math.sin(time * 0.00016) * 0.035;
 
+    // Soft dust cloud. The transparency lets the paper grid remain visible.
     ctx.save();
-    ctx.translate(width / 2, height / 2);
-    ctx.rotate(-0.36 + Math.sin(time * 0.00015) * 0.11);
-    for (let ring = 0; ring < 9; ring += 1) {
-      const ringScale = 1 - ring * 0.085;
-      const gradient = ctx.createLinearGradient(
-        -width * 0.3,
-        -height * 0.3,
-        width * 0.3,
-        height * 0.3,
-      );
-      gradient.addColorStop(0, `rgba(255,248,231,${0.11 + ring * 0.025})`);
-      gradient.addColorStop(0.28, `rgba(139,137,132,${0.2 + ring * 0.04})`);
-      gradient.addColorStop(0.49, `rgba(35,35,35,${0.3 + ring * 0.05})`);
-      gradient.addColorStop(0.67, `rgba(211,211,199,${0.14 + ring * 0.035})`);
-      gradient.addColorStop(1, `rgba(255,92,44,${0.04 + ring * 0.015})`);
-      ctx.fillStyle = gradient;
-      ctx.strokeStyle = "rgba(255,255,255,.17)";
-      ctx.lineWidth = Math.max(1, width * 0.002);
+    ctx.translate(centerX, centerY);
+    ctx.rotate(-0.29 + drift);
+    ctx.scale(1.48, 0.86);
+    const cloud = ctx.createRadialGradient(0, 0, radius * 0.02, 0, 0, radius * 1.24);
+    cloud.addColorStop(0, "rgba(26,26,24,.94)");
+    cloud.addColorStop(0.26, "rgba(25,25,23,.84)");
+    cloud.addColorStop(0.52, "rgba(49,49,46,.58)");
+    cloud.addColorStop(0.76, "rgba(88,87,82,.22)");
+    cloud.addColorStop(1, "rgba(128,126,119,0)");
+    ctx.fillStyle = cloud;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 1.24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // A narrow, luminous accretion edge catches the light on the upper left.
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    ctx.rotate(-0.29 + drift);
+    ctx.globalCompositeOperation = "screen";
+    for (let ring = 0; ring < 8; ring += 1) {
+      ctx.strokeStyle = `rgba(255,250,241,${0.17 - ring * 0.012})`;
+      ctx.lineWidth = Math.max(0.7, radius * 0.0032);
       ctx.beginPath();
       ctx.ellipse(
-        pointerX * width * 0.018,
-        pointerY * height * 0.018,
-        width * (0.34 - ring * 0.023),
-        height * (0.41 - ring * 0.03),
-        ring * 0.19 + time * 0.000035,
-        0,
-        Math.PI * 2,
+        -radius * (0.025 + ring * 0.004),
+        radius * (0.01 + ring * 0.003),
+        radius * (1.25 - ring * 0.022),
+        radius * (0.4 - ring * 0.018),
+        ring * 0.012 + time * 0.000004,
+        Math.PI * (1.02 + ring * 0.006),
+        Math.PI * (1.95 - ring * 0.004),
       );
-      ctx.fill();
       ctx.stroke();
     }
     ctx.restore();
 
+    // Pale flare and a restrained ember glow keep the palette close to paper.
     ctx.save();
     ctx.globalCompositeOperation = "screen";
-    const sheen = ctx.createRadialGradient(
-      width * (0.33 + pointerX * 0.05),
-      height * (0.23 + pointerY * 0.05),
+    const flare = ctx.createRadialGradient(
+      centerX - radius * 0.42,
+      centerY - radius * 0.24,
       0,
-      width * 0.4,
-      height * 0.3,
-      width * 0.33,
+      centerX - radius * 0.42,
+      centerY - radius * 0.24,
+      radius * 0.63,
     );
-    sheen.addColorStop(0, "rgba(255,255,252,.9)");
-    sheen.addColorStop(0.22, "rgba(255,160,118,.35)");
-    sheen.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = sheen;
+    flare.addColorStop(0, "rgba(255,253,247,.78)");
+    flare.addColorStop(0.12, "rgba(255,221,189,.3)");
+    flare.addColorStop(0.42, "rgba(214,145,111,.1)");
+    flare.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = flare;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
 
     ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,.13)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 12; i += 1) {
-      const y = height * (0.1 + i * 0.075);
-      ctx.beginPath();
-      ctx.moveTo(0, y + Math.sin(time * 0.0008 + i) * 4);
-      ctx.lineTo(width, y - Math.sin(time * 0.0007 + i) * 4);
-      ctx.stroke();
-    }
+    ctx.translate(centerX + radius * 0.04, centerY + radius * 0.06);
+    ctx.rotate(-0.29 + drift);
+    ctx.scale(1.2, 0.75);
+    const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.66);
+    shadow.addColorStop(0, "rgba(0,0,0,.92)");
+    shadow.addColorStop(0.54, "rgba(5,5,4,.78)");
+    shadow.addColorStop(0.82, "rgba(20,19,17,.18)");
+    shadow.addColorStop(1, "rgba(20,19,17,0)");
+    ctx.fillStyle = shadow;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.66, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
-    paintGrain(ctx, width, height, 0.07);
 
-    if (!reducedMotion) frame = requestAnimationFrame(render);
+    // Fine particles move at different depths for a low-amplitude parallax.
+    for (const particle of dust) {
+      const orbit = particle.depth * radius * 1.65;
+      const angle = particle.x * Math.PI * 2 + time * 0.00001 * particle.depth;
+      const x = centerX + Math.cos(angle) * orbit * 1.35 + pointerX * radius * 0.04 * particle.depth;
+      const y = centerY + Math.sin(angle) * orbit * 0.55 + pointerY * radius * 0.04 * particle.depth;
+      const alpha = 0.08 + seededNoise(particle.depth, time * 0.02, 42) * 0.28;
+      ctx.fillStyle = `rgba(255,255,251,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, particle.size * (0.7 + particle.depth * 0.55), 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
-  window.addEventListener("resize", resize);
   if (reducedMotion) {
     render(0);
   } else {
-    frame = requestAnimationFrame(render);
+    const loop = (time) => {
+      if (time - lastPaint > 32) {
+        render(time);
+        lastPaint = time;
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
   }
 
   return () => cancelAnimationFrame(frame);
@@ -732,7 +753,7 @@ function initSpinShutter() {
     CARD_DATA.forEach((d) => {
       const card = document.createElement("a");
       card.className = d.archive ? "fan-card fan-card-archive" : "fan-card";
-      card.href = d.archive ? "#works" : "#works";
+      card.href = "#signal";
       card.setAttribute("draggable", "false");
       card.setAttribute("data-cursor", d.archive ? "ALL" : "VIEW");
       card.setAttribute("data-project-open", "");
@@ -1618,6 +1639,7 @@ function initHeaderTheme() {
       return rect.top <= 28 && rect.bottom > 28;
     });
     header.classList.toggle("is-light", isOnDark);
+    header.classList.toggle("is-scrolled", window.scrollY > 16);
   };
 
   window.addEventListener("scroll", update, { passive: true });
