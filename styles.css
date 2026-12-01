@@ -3208,11 +3208,10 @@ body.menu-open .availability {
 
 .contact-phone {
   display: block;
-  margin-top: 10px;
-  color: rgba(222, 221, 215, 0.78);
-  font-family: var(--mono);
-  font-size: clamp(12px, 1.1vw, 14px);
-  letter-spacing: 0.06em;
+}
+
+.contact-label-phone {
+  margin-top: 22px;
 }
 
 .contact-wechat {
