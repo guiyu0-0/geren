@@ -3206,6 +3206,15 @@ body.menu-open .availability {
   letter-spacing: -0.02em;
 }
 
+.contact-phone {
+  display: block;
+  margin-top: 10px;
+  color: rgba(222, 221, 215, 0.78);
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.1vw, 14px);
+  letter-spacing: 0.06em;
+}
+
 .contact-wechat {
   display: flex;
   gap: clamp(16px, 1.8vw, 26px);
@@ -3221,10 +3230,11 @@ body.menu-open .availability {
   border-radius: 2px;
 }
 
-.contact-qr svg {
+.contact-qr img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .contact-profile {
